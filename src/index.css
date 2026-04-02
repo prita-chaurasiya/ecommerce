@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/* Custom theme configuration */
+@theme {
+  --color-primary-50: #fdf2f2;
+  --color-primary-100: #fde8e8;
+  --color-primary-200: #fbd5d5;
+  --color-primary-300: #f8b4b4;
+  --color-primary-400: #f98080;
+  --color-primary-500: #f05252;
+  --color-primary-600: #e02424;
+  --color-primary-700: #c81e1e;
+  --color-primary-800: #9b1c1c;
+  --color-primary-900: #771d1d;
+  
+  --color-secondary-50: #fff5f2;
+  --color-secondary-100: #fff0ea;
+  --color-secondary-200: #ffddd1;
+  --color-secondary-300: #ffc4b3;
+  --color-secondary-400: #ff9e7a;
+  --color-secondary-500: #ff784b;
+  --color-secondary-600: #ff5722;
+  --color-secondary-700: #e03a00;
+  --color-secondary-800: #c42d00;
+  --color-secondary-900: #9a2200;
+  
+  --animate-fade-in: fadeIn 0.5s ease-in-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+  --animate-slide-down: slideDown 0.3s ease-out;
+  --animate-scale-up: scaleUp 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@layer base {
+  body {
+    background-color: #f9fafb;
+    color: #111827;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background-color: #f3f4f6;
+    border-radius: 9999px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    border-radius: 9999px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #9ca3af;
+  }
+}
+
+@layer components {
+  .container-custom {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .btn-primary {
+    background-image: linear-gradient(to right, #f05252, #ff784b);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    transition-property: all;
+    transition-duration: 300ms;
+  }
+  
+  .btn-primary:hover {
+    box-shadow: 0 10px 15px -3px rgba(240, 82, 82, 0.2);
+    transform: translateY(-2px);
+  }
+  
+  .btn-outline {
+    border: 2px solid #f05252;
+    color: #f05252;
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    transition-duration: 300ms;
+  }
+  
+  .btn-outline:hover {
+    background-color: #fef2f2;
+  }
+  
+  .input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    transition-duration: 200ms;
+  }
+  
+  .input-field:focus {
+    border-color: #f05252;
+    outline: none;
+    box-shadow: 0 0 0 2px #fee2e2;
+  }
+  
+  .card-hover {
+    transition-property: all;
+    transition-duration: 300ms;
+  }
+  
+  .card-hover:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+  }
+}
